@@ -68,6 +68,16 @@
 - [ ] Pagination to limit items listed on all products page
 
 
+## Reviews
+- [ ] Create, edit, and delete posted reviews
+- [ ] View reviews on profile & on product details page
+
+
+## Complaints
+- [ ] Create, edit, and delete complaints submitted
+- [ ] Readable only by the user who created the complaint and the management staff associated with the location the complaint is for
+
+
 ## Accessibility based on Logged-in Status
 
 ### Not Logged In Accessible:
