@@ -16,13 +16,12 @@ CREATE TABLE "users" (
   "username" varchar UNIQUE,
   "email" varchar UNIQUE,
   "password" varchar,
-  "role_id" integer,
+  "role_id" integer REFERENCES "roles" ("id"),
   "orders" list,
   "created_at" timestamp
 );
-COMMENT ON COLUMN "users"."role_id" IS 'backend decided';
-COMMENT ON COLUMN "users"."orders" IS 'implemented with joins tables ';
-ALTER TABLE "users" ADD FOREIGN KEY ("role_id") REFERENCES "roles" ("id");
+COMMENT ON COLUMN "users"."role_id" IS 'Backend will decide based on where the sign-up is done';
+COMMENT ON COLUMN "users"."orders" IS 'Implemented/filled by joins table';
 ```
 
 ## Products
@@ -33,10 +32,9 @@ CREATE TABLE "products" (
   "name" varchar UNIQUE,
   "description" text,
   "price" float,
-  "category_id" integer,
+  "category_id" integer REFERENCES "categories" ("id"),
   "added_by" integer
 );
-ALTER TABLE "products" ADD FOREIGN KEY ("category_id") REFERENCES "categories" ("id");
 ```
 
 
@@ -45,13 +43,11 @@ ALTER TABLE "products" ADD FOREIGN KEY ("category_id") REFERENCES "categories" (
 ```SQL
 CREATE TABLE "orders" (
   "id" integer PRIMARY KEY,
-  "user_id" integer,
-  "product_id" integer,
+  "user_id" integer REFERENCES "users" ("id"),
+  "product_id" integer REFERENCES "products" ("id"),
   "quantity" integer,
   "ordered_on" timestamp
 );
-ALTER TABLE "orders" ADD FOREIGN KEY ("user_id") REFERENCES "users" ("id");
-ALTER TABLE "orders" ADD FOREIGN KEY ("product_id") REFERENCES "products" ("id");
 ```
 
 
@@ -71,13 +67,11 @@ CREATE TABLE "categories" (
 ```SQL
 CREATE TABLE "reviews" (
   "id" integer PRIMARY KEY,
-  "user_id" integer,
-  "product_id" integer,
+  "user_id" integer REFERENCES "users" ("id"),
+  "product_id" integer REFERENCES "products" ("id"),
   "review" text,
   "rating" integer
 );
-ALTER TABLE "reviews" ADD FOREIGN KEY ("user_id") REFERENCES "users" ("id");
-ALTER TABLE "reviews" ADD FOREIGN KEY ("product_id") REFERENCES "products" ("id");
 ```
 
 
@@ -86,13 +80,11 @@ ALTER TABLE "reviews" ADD FOREIGN KEY ("product_id") REFERENCES "products" ("id"
 ```SQL
 CREATE TABLE "complaints" (
   "id" integer PRIMARY KEY,
-  "user_id" integer,
+  "user_id" integer REFERENCES "users" ("id"),
   "body" text,
   "resolved" boolean,
-  "resolved_by" integer
+  "resolved_by" integer REFERENCES "users" ("id")
 );
-ALTER TABLE "complaints" ADD FOREIGN KEY ("user_id") REFERENCES "users" ("id");
-ALTER TABLE "complaints" ADD FOREIGN KEY ("resolved_by") REFERENCES "users" ("id");
 ```
 
 
@@ -111,10 +103,10 @@ CREATE TABLE "roles" (
 ```SQL
 CREATE TABLE "favorites" (
   "id" integer PRIMARY KEY,
-  "user_id" integer,
+  "user_id" integer REFERENCES "users" ("id"),
   "products" list
 );
-ALTER TABLE "favorites" ADD FOREIGN KEY ("user_id") REFERENCES "users" ("id");
+COMMENT ON COLUMN "favorites"."products" IS 'Implemented/filled by joins table';
 ```
 
 
@@ -123,10 +115,10 @@ ALTER TABLE "favorites" ADD FOREIGN KEY ("user_id") REFERENCES "users" ("id");
 ```SQL
 CREATE TABLE "wishlists" (
   "id" integer PRIMARY KEY,
-  "user_id" integer,
+  "user_id" integer REFERENCES "users" ("id"),
   "products" list
 );
-ALTER TABLE "wishlists" ADD FOREIGN KEY ("user_id") REFERENCES "users" ("id");
+COMMENT ON COLUMN "wishlists"."products" IS 'Implemented/filled by joins table';
 ```
 
 
@@ -135,11 +127,10 @@ ALTER TABLE "wishlists" ADD FOREIGN KEY ("user_id") REFERENCES "users" ("id");
 ```SQL
 CREATE TABLE "timecards" (
   "id" integer PRIMARY KEY,
-  "user_id" integer,
+  "user_id" integer REFERENCES "users" ("id"),
   "clocked_in" timestamp,
   "clocked_out" timestamp
 );
-ALTER TABLE "timecards" ADD FOREIGN KEY ("user_id") REFERENCES "users" ("id");
 ```
 
 ## Notes:
