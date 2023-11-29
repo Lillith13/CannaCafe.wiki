@@ -1,6 +1,7 @@
 ## The image version of DB schema can be found in [ReadMe.md file](https://github.com/Lillith13/CannaCafe/blob/main/ReadMe.md)
 
-#### Schema likely to be expanded at a later date as necessary & does not include joins tables
+
+### Users
 
 Table users {
   id integer [primary key]
@@ -19,6 +20,11 @@ Table users {
   created_at timestamp
 }
 
+Ref: users.role_id > roles.id
+
+
+### Products
+
 Table products {
   id integer [primary key]
   name varchar [unique]
@@ -28,6 +34,11 @@ Table products {
   added_by integer
 }
 
+Ref: products.category_id > categories.id
+
+
+### Orders
+
 Table orders {
   id integer [primary key]
   user_id integer
@@ -36,12 +47,22 @@ Table orders {
   ordered_on timestamp
 }
 
+Ref: orders.user_id > users.id
+
+Ref: orders.product_id > products.id
+
+
+### Categories
+
 Table categories {
   id integer [primary key]
   name varchar [unique]
   age_restricted boolean
   shippable boolean
 }
+
+
+### Reviews
 
 Table reviews {
   id integer [primary key]
@@ -51,6 +72,13 @@ Table reviews {
   rating integer
 }
 
+Ref: reviews.user_id > users.id
+
+Ref: reviews.product_id > products.id
+
+
+### Complaints
+
 Table complaints {
   id integer [primary key]
   user_id integer
@@ -59,10 +87,20 @@ Table complaints {
   resolved_by integer
 }
 
+Ref: complaints.user_id > users.id
+
+Ref: complaints.resolved_by > users.id
+
+
+### Roles
+
 Table roles {
   id integer [primary key]
   name varchar [unique]
 }
+
+
+### Favorites
 
 Table favorites {
   id integer [primary key]
@@ -70,11 +108,21 @@ Table favorites {
   products list [note: "joins tables implemented"]
 }
 
+Ref: favorites.user_id > users.id
+
+
+# Wishlists
+
 Table wishlists {
   id integer [primary key]
   user_id integer
   products list [note: "joins tables implemented"]
 }
+
+Ref: wishlists.user_id > users.id
+
+
+### Timecards
 
 Table timecards {
   id integer [primary key]
@@ -84,13 +132,7 @@ Table timecards {
 }
 
 Ref: timecards.user_id > users.id
-Ref: reviews.user_id > users.id
-Ref: reviews.product_id > products.id
-Ref: complaints.user_id > users.id
-Ref: complaints.resolved_by > users.id
-Ref: users.role_id > roles.id
-Ref: orders.user_id > users.id
-Ref: orders.product_id > products.id
-Ref: favorites.user_id > users.id
-Ref: wishlists.user_id > users.id
-Ref: products.category_id > categories.id
+
+
+
+#### Schema will to expand as needed, as it expands this file will be updated
