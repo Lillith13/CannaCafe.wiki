@@ -134,5 +134,6 @@ Table timecards {
 Ref: timecards.user_id > users.id
 
 
+## Notes:
 
-#### Schema will to expand as needed, as it expands this file will be updated
+* Schema will expand as needed, as it does this file will be updated
