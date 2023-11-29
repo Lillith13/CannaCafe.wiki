@@ -1,7 +1,9 @@
 #Splash Page
+
 ![Splash Wireframe](https://github.com/Lillith13/CannaCafe/blob/main/frontend/Wireframes/CC-Splash.png)
 
 #Home Page
+
 ![Home Page Wireframe](https://github.com/Lillith13/CannaCafe/blob/main/frontend/Wireframes/CC-Home.png)
 
 #Pages
@@ -62,3 +64,13 @@
 ![Post/Edit Complaint Wireframe](https://github.com/Lillith13/CannaCafe/blob/main/frontend/Wireframes/Modals/CC-Post.Edit-Complaint.png)
 
 * Depending on where the redirect to this form is coming from will determine the header, if some fields are pre-filled or not, and where it will dispatch to on submission
+
+# Coming soon:
+
+- User Profile Wireframe
+- Favorites Page Wireframe
+- Wishlist Page Wireframe
+- ShoppingCart & Takeout Orders Wireframes
+- Past Orders Page Wireframe
+- User Complaints Page Wireframe
+- Delete Modal Wireframe
