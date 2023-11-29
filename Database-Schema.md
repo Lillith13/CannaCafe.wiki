@@ -33,7 +33,7 @@ CREATE TABLE "products" (
   "description" text,
   "price" float,
   "category_id" integer REFERENCES "categories" ("id"),
-  "added_by" integer
+  "added_by" integer REFERENCES "users" ("id")
 );
 ```
 
