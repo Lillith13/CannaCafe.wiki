@@ -1,4 +1,4 @@
-![DB Schema](https://dbdiagram.io/e/656685073be1495787ed66b3/6566854b3be1495787ed6937)
+![DB Schema](https://dbdiagram.io/d/CannaCafeSchema-656685073be1495787ed66b3)
 
 
 Table users {
