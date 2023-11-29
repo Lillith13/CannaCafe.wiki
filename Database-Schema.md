@@ -1,4 +1,4 @@
-![Alt text](https://dbdiagram.io/d/656685073be1495787ed66b3)
+![DB Schema](https://dbdiagram.io/e/656685073be1495787ed66b3/6566854b3be1495787ed6937)
 
 
 Table users {
