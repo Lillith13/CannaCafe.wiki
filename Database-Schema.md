@@ -1,4 +1,4 @@
-The image version of DB schema can be found in ReadMe.md
+## The image version of DB schema can be found in [ReadMe.md file](https://github.com/Lillith13/CannaCafe/blob/main/ReadMe.md)
 
 
 Table users {
