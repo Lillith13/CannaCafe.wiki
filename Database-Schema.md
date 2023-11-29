@@ -1,4 +1,4 @@
-![DB Schema](https://dbdiagram.io/d/CannaCafeSchema-656685073be1495787ed66b3)
+The image version of DB schema can be found in ReadMe.md
 
 
 Table users {
