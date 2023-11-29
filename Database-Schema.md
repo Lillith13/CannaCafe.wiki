@@ -3,6 +3,7 @@
 
 ## Users
 
+```sql
 Table users {
   id integer [primary key]
   firstName varchar
@@ -21,7 +22,7 @@ Table users {
 }
 
 Ref: users.role_id > roles.id
-
+```
 
 ## Products
 
