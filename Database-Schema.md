@@ -1,7 +1,7 @@
-## The image version of DB schema can be found in [ReadMe.md file](https://github.com/Lillith13/CannaCafe/blob/main/ReadMe.md)
+# The image version of DB schema can be found in [ReadMe.md file](https://github.com/Lillith13/CannaCafe/blob/main/ReadMe.md)
 
 
-### Users
+## Users
 
 Table users {
   id integer [primary key]
@@ -23,7 +23,7 @@ Table users {
 Ref: users.role_id > roles.id
 
 
-### Products
+## Products
 
 Table products {
   id integer [primary key]
@@ -37,7 +37,7 @@ Table products {
 Ref: products.category_id > categories.id
 
 
-### Orders
+## Orders
 
 Table orders {
   id integer [primary key]
@@ -52,7 +52,7 @@ Ref: orders.user_id > users.id
 Ref: orders.product_id > products.id
 
 
-### Categories
+## Categories
 
 Table categories {
   id integer [primary key]
@@ -62,7 +62,7 @@ Table categories {
 }
 
 
-### Reviews
+## Reviews
 
 Table reviews {
   id integer [primary key]
@@ -77,7 +77,7 @@ Ref: reviews.user_id > users.id
 Ref: reviews.product_id > products.id
 
 
-### Complaints
+## Complaints
 
 Table complaints {
   id integer [primary key]
@@ -92,7 +92,7 @@ Ref: complaints.user_id > users.id
 Ref: complaints.resolved_by > users.id
 
 
-### Roles
+## Roles
 
 Table roles {
   id integer [primary key]
@@ -100,7 +100,7 @@ Table roles {
 }
 
 
-### Favorites
+## Favorites
 
 Table favorites {
   id integer [primary key]
@@ -111,7 +111,7 @@ Table favorites {
 Ref: favorites.user_id > users.id
 
 
-# Wishlists
+## Wishlists
 
 Table wishlists {
   id integer [primary key]
@@ -122,7 +122,7 @@ Table wishlists {
 Ref: wishlists.user_id > users.id
 
 
-### Timecards
+## Timecards
 
 Table timecards {
   id integer [primary key]
