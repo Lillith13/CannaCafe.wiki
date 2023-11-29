@@ -1,5 +1,6 @@
 ## The image version of DB schema can be found in [ReadMe.md file](https://github.com/Lillith13/CannaCafe/blob/main/ReadMe.md)
 
+#### Schema likely to be expanded at a later date as necessary & does not include joins tables
 
 Table users {
   id integer [primary key]
