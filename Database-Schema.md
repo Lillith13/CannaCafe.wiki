@@ -3,11 +3,27 @@
 ## Users Table
 
 ```sql
-CREATE TABLE roles (
+CREATE TABLE users (
     id INT NOT NULL,
-    name VARCHAR(255) NOT NULL,
-    payrate NUMERIC(10, 2),
-    PRIMARY KEY (id)
+    profile_image VARCHAR(2000),
+    firstName VARCHAR(50) NOT NULL,
+    lastName VARCHAR(50) NOT NULL,
+    birthday DATE NOT NULL,
+    address VARCHAR(50) NOT NULL,
+    city VARCHAR(50) NOT NULL,
+    state VARCHAR(50) NOT NULL,
+    zipcode VARCHAR(5) NOT NULL,
+    username VARCHAR(40) NOT NULL,
+    email VARCHAR(255) NOT NULL,
+    phone VARCHAR(20),
+    hashed_password VARCHAR(255) NOT NULL,
+    role_id INT NOT NULL,
+    pay_rate NUMERIC(10, 2),
+    created_at DATE NOT NULL,
+    FOREIGN KEY (role_id) REFERENCES roles (id),
+    PRIMARY KEY (id),
+    UNIQUE (email),
+    UNIQUE (username)
 );
 ```
 
