@@ -105,7 +105,7 @@ CREATE TABLE wishlists (
 );
 ```
 
-## Reviews
+## Reviews Table
 
 ```sql
 CREATE TABLE reviews (
