@@ -1,126 +1,93 @@
-## User (signup, login, logout)
+# Authentication:
 
-- [ ] Create an account (signUp)
-- [ ] Log in and log out functionality
-- [ ] Delete account capability (in profile)
-- [ ] Edit account capability (in profile)
-- [ ] Employee accounts & hours tracking
-	* Employee accounts are only able to be created by management
-- [ ] When redirected to login from a link that requires a user to be logged in a message will also be sent with that redirect that informs them that if they wish to do that thing they must either log in or create an account first
+* **Authenticate User ('GET /api/auth/'):**
+  * Retrieve authenticated user info.
+* **User Login ('POST /api/auth/login'):**
+ * Authenticate user, return info.
+* **User Logout ('GET /api/auth/logout'):**
+ * Log out authenticated user.
+* **User Signup ('POST /api/auth/signup'):**
+ * Register new user or update existing user.
 
+# Users:
 
-## Shopping cart
+* **Get All Employees ('GET /api/users/'):**
+ * Retrieve list of employees.
+* **Get User by ID ('GET /api/users/<int:id>'):**
+ * Retrieve user details by ID.
+* **Delete User Account ('DELETE /api/users/<int:userId>'):**
+ * Delete user account by ID.
+* **Edit User Account ('PUT /api/users/<int:id>'):**
+ * Edit user account details.
 
-- [ ] Add items
-- [ ] Remove items
-- [ ] Edit quantity
-- [ ] Must be logged in
-- [ ] Ordering foods & items hit 2 different cart types
-	* Ordering items goes to the standard shopping cart
-	* Ordering food items acts more like grub-hub (delivery & pickup options)
+# Reviews:
 
+* **Get User Reviews ('GET /api/reviews'):**
+ * Retrieve reviews submitted by authenticated user.
+* **Create Product Review ('POST /api/products/<int:id>/reviews'):**
+ * Create a new review for a specific product.
 
-## Wishlist
+# Products:
 
-- [ ] Created on sign up
-- [ ] Add items
-- [ ] Remove items
-- [ ] Deleted on account deletion
-- [ ] Can only add non-edible items to the wishlist
+* **Get All Products ('GET /api/products'):**
+ * Retrieve list of all products.
+* **Get Product by ID ('GET /api/products/<int:id>'):**
+ * Retrieve product details by ID.
+* **Get Product Reviews by ID ('GET /api/products/<int:id>/reviews'):**
+ * Retrieve reviews associated with a specific product.
+* **Create, Update, or Delete Product ('POST /api/products/', 'PUT /api/products/<int:id>', 'DELETE /api/products/<int:id>'):**
+ * Perform CRUD operations on a product.
 
+# Orders:
 
-## Favorites
+* **Get Past Orders ('GET /api/orders'):**
+ * Retrieve list of past orders for authenticated user.
+* **Place a New Order ('POST /api/orders'):**
+ * Place a new order for authenticated user.
+* **Get Order Details ('GET /api/orders/<int:id>'):**
+ * Retrieve details of a specific order by ID.
+* **Add Item to Order ('POST /api/orders/<int:id>'):**
+ * Add a new item to an existing order.
+* **Remove Item from Order ('DELETE /api/orders/<int:orderId>/<int:itemId>'):**
+ * Remove an item from a specific order.
+* **Process Return ('DELETE /api/orders/<int:orderId>/<int:itemId>'):**
+ * Process a return for a specific order item.
 
-- [ ] Created on sign up
-- [ ] Add dishes
-- [ ] Remove dishes
-- [ ] Deleted on account deletion
-- [ ] Can only add food/menu items
+# Favorites and Wishlist:
 
+* **Get User Favorites ('GET /api/favorites'):**
+ * Retrieve list of products added to user's favorites.
+* **Add or Remove to/from Favorites ('POST /api/favorites/<int:id>', 'DELETE /api/favorites/<int:id>'):**
+ * Add or remove a product to/from user's favorites.
+* **Get User Wishlist ('GET /api/wishlist'):**
+ * Retrieve list of products added to user's wishlist.
+* **Add or Remove to/from Wishlist ('POST /api/wishlist/<int:id>', 'DELETE /api/wishlist/<int:id>'):**
+ * Add or remove a product to/from user's wishlist.
 
-## User profile
+# Timecard:
 
-- [ ] Add a profile image
-- [ ] Edit account details
-- [ ] Delete account (button)
-- [ ] Can view other people's profiles
-- [ ] Quick access to all of the reviews you've left (with the ability to delete or edit them)
+* **Get User Timecards ('GET /api/timecard/<int:userId>'):**
+ * Retrieve list of timecards for the specified employee.
+* **Clock In ('POST /api/timecard/clockin'):**
+ * Record the employee's clock-in time.
+* **Clock Out ('POST /api/timecard/clockout'):**
+ * Record the employee's clock-out time.
+* **Employee Time Correction ('POST /api/timecard/<int:empId>', 'PUT /api/timecard/<int:empId>', 'DELETE /api/timecard/<int:empId>'):**
+ * Create, edit, or delete a timecard entry for an employee.
 
+# AWS Helper:
 
-## Products (all displayed)
+* **Get Unique Filename (AWS Helper - get_unique_filename(filename)):**
+ * Generate a unique filename for a given file.
+* **Upload File to S3 (AWS Helper - upload_file_to_s3(file, acl="public-read")):**
+ * Upload a file to an S3 bucket.
+* **Remove File from S3 (AWS Helper - remove_file_from_s3(image_url)):**
+ * Remove a file from an S3 bucket.
 
-- [ ] Not signed in, items display limited to non-age-restricted items only
-- [ ] Age-restricted items viewable when logged in (must be 21 or older to sign up in the first place)
-- [ ] Managers can create new products/food items
-- [ ] Managers can edit products/food items
-- [ ] Managers can delete products/food items
+## AWS S3 Configuration Constraints:
 
+* **BUCKET_NAME, S3_LOCATION, ALLOWED_EXTENSIONS.**
 
-## Product Details
+## AWS S3 Client Initialization:
 
-- [ ] Cannot navigate to age-restricted product details pages without logging in
-- [ ] Can view all product images, product reviews, add item to cart, etc
-
-
-## Search & Pagination
-
-- [ ] Search bar that searches for items based on keywords or tags
-- [ ] Pagination to limit items listed on all products page
-
-
-## Reviews
-- [ ] Create, edit, and delete posted reviews
-- [ ] View reviews on profile & on product details page
-
-
-## Complaints
-- [ ] Create, edit, and delete complaints submitted
-- [ ] Readable only by the user who created the complaint and the management staff associated with the location the complaint is for
-
-
-## Accessibility based on Logged-in Status
-
-### Not Logged In Accessible:
-
-- Products (age-restricted)
-- Product details (age-restricted)
-	- Reviews (read-only)
-- Login/Signup
-
-
-### Login Required:
-
-- Products (unrestricted)
-- Product details (unrestricted)
-	- Reviews (full CRUD)
-- Logout
-* Shopping Cart (non-edible items)
-	* Starred because I may allow for guest checkout (guest checkout will not track orders)
-- Delivery/Pickup Orders (edible/foodstuffs)
-- Wishlist (non-edible items)
-- Favorites (edible/foodstuffs)
-- Complaint forms
-	- Form to submit a complaint to be handled by the location you ordered from to respond and potentially resolve
-
-
-### Employee and Above Only Accessible:
-
-- Time clock (clock in and out)
-- Customer orders
-	- Only viewable when on the clock
-	- Only viewable for food orders if the order is placed is at your location
-	- Only viewable for item orders if product shipping employee
-- Pay stubs (past, present, and est. future)
-	- Based on hours & per hour pay
-
-
-### Management and Above Only Accessible:
-
-- Time clock adjustments
-- Customer order help requests from other locations
-	- Shipping location requests for stock to be sent
-		* For if the shipping facility doesn't have that item in stock but a store does
-- Customer complaint forms
-	- Ability to respond/resolve to those customer complaints
-- Create an employee account
-	- Backend handles the cases where the employee already has a member account replacing member discounts for employee discounts and adding access to employee-only links
+* AWS S3 client
