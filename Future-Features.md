@@ -1,13 +1,56 @@
-## Social media adjacent feel, ability to connect to other users
+# **User Complaints:**
 
-- [ ] For meeting up at locations and group bookings -> Sending invites to other users for group bookings
+   - Allow users to submit general complaints.
+   - Accessible only by management staff (Managers and owners) and the user who submitted the complaint.
 
-## Event Hosting
+# **Social Media Integration:**
 
-- [ ] Along the line of the social media adjacent
-- [ ] Can book times and dates for events & send invites to other members if closed/private event or set it as public which will send a notification to all members located near the store's serviceable area for the event
-- [ ] Name of event, description, host(s), description
+   - Enable users to connect/friend each other.
+   - Facilitate social interactions within the platform.
 
-## Add the ability to log in / sign up with 3rd party account (google, FB, etc)
+# **Events:**
 
-- [ ] When I know if I'll be able to check their age with that account creation because the user account creation is age-restricted
+   - Allow users to reserve for events.
+   - Send notifications to users falling into specific categories related to the event.
+   - Categories might include "event = private, notify only friends."
+
+# **Map Integration:**
+
+**Connect Maps for Shopping Cart, Takeout, Complaints, Friends, and Events:**
+   - Utilize maps to enhance location-based features.
+   - Improve shopping cart, takeout, complaints, friends, and events functionalities with map integration.
+
+# **Location-Based Features:**
+
+**Redesign All Features with Location Integration:**
+   - Management staff sees complaints and reviews for products specific to their location.
+   - Notifications gain a new filter of location.
+   - Events include a location modifier.
+   - Friend suggestions incorporate location.
+
+# **Direct Messaging:**
+
+   - Allow users to send direct messages to each other.
+   - Enhance communication and social interactions.
+
+# **Community Forums:**
+
+   - Introduce community forums for various topics.
+   - Include sections for Q&As/FAQs, Event Planning/Details, and more.
+
+# **Scheduling:**
+
+   - Management ability to set/edit schedules, notifying all other staff at the location.
+   - Employee ability to view schedules (own and coworkers) and request days off.
+
+# **Themes and Styling:**
+
+   - Allow users to customize the platform's appearance.
+   - Implement restyling to accommodate various screen sizes and browsers.
+
+# **Cross-Platform Availability:**
+
+**Cross-Platform Availability (Web and Mobile App):**
+    - Explore options for making the platform downloadable as software.
+    - Develop a mobile app version for easy access on mobile devices.
+
