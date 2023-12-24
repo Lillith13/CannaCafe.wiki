@@ -1,135 +1,176 @@
-# Users
+# CannaCafe SQL Schema
 
-```SQL
-CREATE TABLE "users" (
-  "id" integer PRIMARY KEY,
-  "firstName" varchar,
-  "lastName" varchar,
-  "birthday" timestamp,
-  "address" varchar,
-  "city" varchar,
-  "state" varchar,
-  "zipcode" varchar,
-  "username" varchar UNIQUE,
-  "email" varchar UNIQUE,
-  "password" varchar,
-  "role_id" integer REFERENCES "roles" ("id"),
-  "orders" list,
-  "created_at" timestamp
-);
-COMMENT ON COLUMN "users"."role_id" IS 'Backend will decide based on where the sign-up is done';
-COMMENT ON COLUMN "users"."orders" IS 'Implemented/filled by joins table';
-```
+## Users Table
 
-# Products
-
-```SQL
-CREATE TABLE "products" (
-  "id" integer PRIMARY KEY,
-  "name" varchar UNIQUE,
-  "description" text,
-  "price" float,
-  "category_id" integer REFERENCES "categories" ("id"),
-  "added_by" integer REFERENCES "users" ("id")
+```sql
+CREATE TABLE roles (
+    id INT NOT NULL,
+    name VARCHAR(255) NOT NULL,
+    payrate NUMERIC(10, 2),
+    PRIMARY KEY (id)
 );
 ```
 
+## Roles Table
 
-# Orders
-
-```SQL
-CREATE TABLE "orders" (
-  "id" integer PRIMARY KEY,
-  "user_id" integer REFERENCES "users" ("id"),
-  "product_id" integer REFERENCES "products" ("id"),
-  "quantity" integer,
-  "ordered_on" timestamp
+```sql
+CREATE TABLE roles (
+    id INT NOT NULL,
+    name VARCHAR(255) NOT NULL,
+    payrate NUMERIC(10, 2),
+    PRIMARY KEY (id)
 );
 ```
 
+## Products Table
 
-# Categories
-
-```SQL
-CREATE TABLE "categories" (
-  "id" integer PRIMARY KEY,
-  "name" varchar UNIQUE,
-  "age_restricted" boolean,
-  "shippable" boolean
+```sql
+CREATE TABLE products (
+    id INT NOT NULL,
+    name VARCHAR(50) NOT NULL,
+    description VARCHAR(2000) NOT NULL,
+    price NUMERIC(10, 2) NOT NULL,
+    units_available INT NOT NULL,
+    preview_image VARCHAR(2000),
+    preview_image_name VARCHAR(2000),
+    category_id INT,
+    added_by INT,
+    FOREIGN KEY (added_by) REFERENCES users (id),
+    PRIMARY KEY (id)
 );
 ```
 
-# Reviews
+## Categories Table
 
-```SQL
-CREATE TABLE "reviews" (
-  "id" integer PRIMARY KEY,
-  "user_id" integer REFERENCES "users" ("id"),
-  "product_id" integer REFERENCES "products" ("id"),
-  "review" text,
-  "rating" integer
+```sql
+CREATE TABLE categories (
+    id INT NOT NULL,
+    name VARCHAR(255) NOT NULL,
+    age_restricted BOOLEAN NOT NULL,
+    shippable BOOLEAN NOT NULL,
+    PRIMARY KEY (id)
 );
 ```
 
+## Orders Table
 
-# Complaints
-
-```SQL
-CREATE TABLE "complaints" (
-  "id" integer PRIMARY KEY,
-  "user_id" integer REFERENCES "users" ("id"),
-  "body" text,
-  "resolved" boolean,
-  "resolved_by" integer REFERENCES "users" ("id")
+```sql
+CREATE TABLE orders (
+    id INT NOT NULL,
+    user_id INT NOT NULL,
+    total NUMERIC(10, 2) DEFAULT 0,
+    placed DATE NOT NULL,
+    shipped DATE,
+    fulfilled DATE,
+    FOREIGN KEY (user_id) REFERENCES users (id),
+    PRIMARY KEY (id)
 );
 ```
 
+## Favorites Table
 
-# Roles
-
-```SQL
-CREATE TABLE "roles" (
-  "id" integer PRIMARY KEY,
-  "name" varchar UNIQUE
+```sql
+CREATE TABLE favorites (
+    id INT NOT NULL,
+    user_id INT,
+    FOREIGN KEY (user_id) REFERENCES users (id),
+    PRIMARY KEY (id)
 );
 ```
 
+## Wishlists Table
 
-# Favorites
-
-```SQL
-CREATE TABLE "favorites" (
-  "id" integer PRIMARY KEY,
-  "user_id" integer REFERENCES "users" ("id"),
-  "products" list
-);
-COMMENT ON COLUMN "favorites"."products" IS 'Implemented/filled by joins table';
-```
-
-
-# Wishlists
-
-```SQL
-CREATE TABLE "wishlists" (
-  "id" integer PRIMARY KEY,
-  "user_id" integer REFERENCES "users" ("id"),
-  "products" list
-);
-COMMENT ON COLUMN "wishlists"."products" IS 'Implemented/filled by joins table';
-```
-
-
-# Timecards
-
-```SQL
-CREATE TABLE "timecards" (
-  "id" integer PRIMARY KEY,
-  "user_id" integer REFERENCES "users" ("id"),
-  "clocked_in" timestamp,
-  "clocked_out" timestamp
+```sql
+CREATE TABLE wishlists (
+    id INT NOT NULL,
+    user_id INT,
+    FOREIGN KEY (user_id) REFERENCES users (id),
+    PRIMARY KEY (id)
 );
 ```
 
-# Notes:
+## Reviews
 
-* Schema will expand as needed, as it does this file will be updated
+```sql
+CREATE TABLE reviews (
+    id INT NOT NULL,
+    product_id INT NOT NULL,
+    user_id INT NOT NULL,
+    review VARCHAR NOT NULL,
+    rating INT NOT NULL,
+    created_at DATE NOT NULL,
+    updated_at DATE NOT NULL,
+    FOREIGN KEY (product_id) REFERENCES products (id),
+    FOREIGN KEY (user_id) REFERENCES users (id),
+    PRIMARY KEY (id)
+);
+```
+
+## Timecards Table
+
+```sql
+CREATE TABLE timecards (
+    id INT NOT NULL,
+    user_id INT NOT NULL,
+    clocked_in DATETIME NOT NULL,
+    clocked_out DATETIME,
+    day_pay NUMERIC(10, 2),
+    FOREIGN KEY (user_id) REFERENCES users (id),
+    PRIMARY KEY (id)
+);
+```
+
+## Joins Tables
+
+### Category_Products Table
+
+```sql
+CREATE TABLE category_products (
+    id INT NOT NULL,
+    category_id INT,
+    product_id INT,
+    FOREIGN KEY (category_id) REFERENCES categories (id),
+    FOREIGN KEY (product_id) REFERENCES products (id),
+    PRIMARY KEY (id)
+);
+```
+
+### Order_Products Table
+
+```sql
+CREATE TABLE order_products (
+    id INT NOT NULL,
+    order_id INT,
+    product_id INT,
+    quantity INT,
+    FOREIGN KEY (order_id) REFERENCES orders (id),
+    FOREIGN KEY (product_id) REFERENCES products (id),
+    PRIMARY KEY (id)
+);
+```
+
+### Favorite_Details Table
+
+```sql
+CREATE TABLE favorite_details (
+    id INT NOT NULL,
+    favorite_id INT,
+    product_id INT,
+    FOREIGN KEY (favorite_id) REFERENCES favorites (id),
+    FOREIGN KEY (product_id) REFERENCES products (id),
+    PRIMARY KEY (id)
+);
+```
+
+### Wishlist_Details Table
+
+```sql
+CREATE TABLE wishlist_details (
+    id INT NOT NULL,
+    wishlist_id INT,
+    product_id INT,
+    FOREIGN KEY (wishlist_id) REFERENCES wishlists (id),
+    FOREIGN KEY (product_id) REFERENCES products (id),
+    PRIMARY KEY (id)
+);
+```
