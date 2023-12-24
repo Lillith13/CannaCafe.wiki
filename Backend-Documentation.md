@@ -500,7 +500,7 @@
      "units_available": 50,
      "preview": FileObject,
      "category": "Category Name",
-     "productId": 1, // Required for update
+     "productId": 1,
      "csrf_token": "csrf_token_value"
    }
    ```
