@@ -228,7 +228,7 @@
      "state": "CA",
      "zipcode": "12345",
      "phone": "123-456-7890",
-     "profile_pic": FileObject, // Optional
+     "profile_pic": FileObject,
      "oldpassword": "oldPassword",
      "newpassword": "newPassword",
      "role": "Member",
