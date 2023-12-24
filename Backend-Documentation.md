@@ -103,7 +103,7 @@
      "phone": "123-456-7890",
      "password": "password123",
      "role": "Member",
-     "profile_pic": FileObject, // Optional
+     "profile_pic": FileObject,
      "csrf_token": "csrf_token_value"
    }
    ```
@@ -391,7 +391,7 @@
 
 ## Get Product by ID
 
-* **Endpoint:** GET /<int:id>
+* **Endpoint:** 'GET /<int:id>'
 * **Description:** Retrieves the details of a specific product by ID.
 * **Response:**
   * Success (200 Ok):
