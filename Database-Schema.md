@@ -1,7 +1,4 @@
-# The image version of DB schema can be found [HERE](https://github.com/Lillith13/CannaCafe/tree/main/DBSchema)
-
-
-## Users
+# Users
 
 ```SQL
 CREATE TABLE "users" (
@@ -24,7 +21,7 @@ COMMENT ON COLUMN "users"."role_id" IS 'Backend will decide based on where the s
 COMMENT ON COLUMN "users"."orders" IS 'Implemented/filled by joins table';
 ```
 
-## Products
+# Products
 
 ```SQL
 CREATE TABLE "products" (
@@ -38,7 +35,7 @@ CREATE TABLE "products" (
 ```
 
 
-## Orders
+# Orders
 
 ```SQL
 CREATE TABLE "orders" (
@@ -51,7 +48,7 @@ CREATE TABLE "orders" (
 ```
 
 
-## Categories
+# Categories
 
 ```SQL
 CREATE TABLE "categories" (
@@ -62,7 +59,7 @@ CREATE TABLE "categories" (
 );
 ```
 
-## Reviews
+# Reviews
 
 ```SQL
 CREATE TABLE "reviews" (
@@ -75,7 +72,7 @@ CREATE TABLE "reviews" (
 ```
 
 
-## Complaints
+# Complaints
 
 ```SQL
 CREATE TABLE "complaints" (
@@ -88,7 +85,7 @@ CREATE TABLE "complaints" (
 ```
 
 
-## Roles
+# Roles
 
 ```SQL
 CREATE TABLE "roles" (
@@ -98,7 +95,7 @@ CREATE TABLE "roles" (
 ```
 
 
-## Favorites
+# Favorites
 
 ```SQL
 CREATE TABLE "favorites" (
@@ -110,7 +107,7 @@ COMMENT ON COLUMN "favorites"."products" IS 'Implemented/filled by joins table';
 ```
 
 
-## Wishlists
+# Wishlists
 
 ```SQL
 CREATE TABLE "wishlists" (
@@ -122,7 +119,7 @@ COMMENT ON COLUMN "wishlists"."products" IS 'Implemented/filled by joins table';
 ```
 
 
-## Timecards
+# Timecards
 
 ```SQL
 CREATE TABLE "timecards" (
@@ -133,6 +130,6 @@ CREATE TABLE "timecards" (
 );
 ```
 
-## Notes:
+# Notes:
 
 * Schema will expand as needed, as it does this file will be updated
