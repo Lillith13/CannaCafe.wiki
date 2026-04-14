@@ -141,7 +141,7 @@
    }
    ```
 
-# Base URL: '/api/uesrs'
+# Base URL: '/api/users'
 
 ## Get All Employees
 
